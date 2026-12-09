@@ -22,7 +22,7 @@ return new class extends Migration
             $table->string('tiktok_url')->nullable();
             $table->string('instagram_url')->nullable();
             $table->string('facebook_url')->nullable();
-            $table->enum('role', ["buyer", "seller", "superadmin"])->default("buyer");
+            $table->enum('role', ['buyer', 'seller', 'superadmin'])->default('buyer');
             $table->date('birth_date')->nullable();
             $table->rememberToken();
             $table->timestamps();

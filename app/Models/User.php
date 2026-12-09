@@ -18,7 +18,7 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, HasApiTokens, HasUuids;
+    use HasApiTokens, HasFactory, HasUuids, Notifiable;
 
     /**
      * Get the attributes that should be cast.
@@ -36,6 +36,11 @@ class User extends Authenticatable
     public function DeliveryAddress()
     {
         return $this->hasMany(DeliveryAddress::class);
+    }
+
+    public function products()
+    {
+        return $this->hasMany(Product::class);
     }
 
     protected $appends = ['profile_photo_url'];

@@ -26,7 +26,7 @@ class AddressController extends Controller
 
         return response()->json([
             'message' => 'Berhasil mengambil daftar alamat pengiriman',
-            'data' => $addresses
+            'data' => $addresses,
         ]);
     }
 
@@ -55,7 +55,7 @@ class AddressController extends Controller
             return DeliveryAddress::create([
                 ...$validated,
                 'user_id' => $userId,
-                'isChoose' => !$hasAddress,
+                'isChoose' => ! $hasAddress,
             ]);
         });
 
@@ -64,7 +64,6 @@ class AddressController extends Controller
             'data' => $address,
         ], 201);
     }
-
 
     public function choose(Request $request, string $id)
     {
@@ -94,23 +93,17 @@ class AddressController extends Controller
         $userId = $request->user()->id;
 
         $result = DB::transaction(function () use ($userId, $id) {
-            // Cari alamat milik user yang sedang login.
             $address = DeliveryAddress::where('user_id', $userId)
                 ->where('id', $id)
                 ->firstOrFail();
 
-            // Simpan informasi sebelum alamat dihapus.
             $wasChosen = (bool) $address->isChoose;
 
-            // Hitung total alamat milik user sebelum penghapusan.
             $totalAddresses = DeliveryAddress::where('user_id', $userId)
                 ->count();
 
-            // Hapus alamat.
             $address->delete();
 
-            // Jika alamat terpilih dihapus dan sebelumnya ada
-            // tepat 2 alamat, pilih otomatis alamat yang tersisa.
             if ($wasChosen && $totalAddresses === 2) {
                 $remainingAddress = DeliveryAddress::where(
                     'user_id',
